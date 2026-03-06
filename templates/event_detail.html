@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} - Event Details{% endblock %}
+
+{% block content %}
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h2>{{ event.title }}</h2>
+      <p class="text-muted">
+        {{ event.event_date.strftime("%Y-%m-%d %H:%M") }} · {{ event.location }}
+      </p>
+      {% if event.description %}
+        <p>{{ event.description }}</p>
+      {% endif %}
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Event Info</h5>
+          <p class="card-text mb-1">
+            <strong>Total seats:</strong> {{ event.total_seats }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mb-3">Seats</h4>
+  <p>
+    <span class="badge bg-success me-2">Available</span>
+    <span class="badge bg-danger">Booked</span>
+  </p>
+
+  {% if not seats %}
+    <p>No seats generated for this event.</p>
+  {% else %}
+    <div class="seat-grid">
+      {% for seat in seats %}
+        {% set is_booked = seat.id in booked_seat_ids %}
+        <div class="seat-item">
+          {% if is_booked %}
+            <button class="btn btn-sm btn-danger w-100" disabled>
+              {{ seat.seat_number }}
+            </button>
+          {% else %}
+            <form method="post" action="{{ url_for('bookings.book_seat', seat_id=seat.id) }}">
+              <button type="submit" class="btn btn-sm btn-success w-100">
+                {{ seat.seat_number }}
+              </button>
+            </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+{% endblock %}
+

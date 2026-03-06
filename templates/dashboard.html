@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Event Booking System{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">My Bookings</h2>
+
+  {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Event</th>
+            <th scope="col">Location</th>
+            <th scope="col">Event Date</th>
+            <th scope="col">Seat</th>
+            <th scope="col">Booked At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking, seat, event in bookings %}
+            <tr>
+              <td>{{ event.title }}</td>
+              <td>{{ event.location }}</td>
+              <td>{{ event.event_date.strftime("%Y-%m-%d %H:%M") }}</td>
+              <td>{{ seat.seat_number }}</td>
+              <td>{{ booking.booking_time.strftime("%Y-%m-%d %H:%M") }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>You have no bookings yet.</p>
+  {% endif %}
+{% endblock %}
+

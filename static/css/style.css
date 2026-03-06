@@ -1,0 +1,15 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 0.5rem;
+  max-width: 400px;
+}
+
+.seat-item {
+  text-align: center;
+}
+
